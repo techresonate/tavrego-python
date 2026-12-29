@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tavrego-connector"
+version = "0.1.0b1"
+description = "Shared Tavrego version 1 Python connector protocol"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+classifiers = ["Development Status :: 4 - Beta"]
+
+[project.urls]
+Source = "https://github.com/techresonate/tavrego-python"
+Homepage = "https://tavrego.com"
+Documentation = "https://docs.tavrego.com/connect/python-connector/"
+
+[tool.setuptools]
+packages = ["tavrego_connector"]
+
+[project.optional-dependencies]
+postgres = ["psycopg>=3.2,<4"]
+fastapi = ["psycopg>=3.2,<4", "fastapi>=0.115,<1"]
+flask = ["psycopg>=3.2,<4", "Flask>=3.1,<4"]
+
+[tool.setuptools.package-data]
+tavrego_connector = ["migrations/*.sql"]

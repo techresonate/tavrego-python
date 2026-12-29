@@ -1,0 +1,2093 @@
+{
+  "canonical": [
+    {
+      "value": {
+        "b": [
+          2,
+          {
+            "d": 1,
+            "c": "é"
+          }
+        ],
+        "a": null
+      },
+      "encoded": "{\"a\":null,\"b\":[2,{\"c\":\"é\",\"d\":1}]}"
+    },
+    {
+      "value": {
+        "2": 2,
+        "10": 10,
+        "": "private use",
+        "😀": "astral",
+        "é": "composed",
+        "é": "decomposed"
+      },
+      "encoded": "{\"10\":10,\"2\":2,\"é\":\"decomposed\",\"é\":\"composed\",\"😀\":\"astral\",\"\":\"private use\"}"
+    },
+    {
+      "value": {
+        "emptyList": [],
+        "emptyObject": {},
+        "text": "\\/\"\u0000\t\n\r  "
+      },
+      "encoded": "{\"emptyList\":[],\"emptyObject\":{},\"text\":\"\\\\/\\\"\\u0000\\t\\n\\r  \"}"
+    },
+    {
+      "value": [
+        0,
+        1,
+        1.25,
+        1e-8,
+        1e-7,
+        0.000001,
+        -0.00000123,
+        10000000000000000000,
+        100000000000000000000,
+        1e+21,
+        -1.23e+21,
+        9007199254740991,
+        9007199254740992,
+        1000000000000000100,
+        5e-324,
+        1.7976931348623157e+308
+      ],
+      "encoded": "[0,1,1.25,1e-8,1e-7,0.000001,-0.00000123,10000000000000000000,100000000000000000000,1e+21,-1.23e+21,9007199254740991,9007199254740992,1000000000000000100,5e-324,1.7976931348623157e+308]"
+    }
+  ],
+  "definitions": [
+    {
+      "definition": {
+        "id": "projects.read",
+        "version": "1",
+        "description": "Read one project the signed-in user can see.",
+        "effect": "read",
+        "approval": "none",
+        "executionTimeoutMs": 2000,
+        "retryPolicy": "reconcile-only",
+        "idempotency": "operation-id",
+        "verification": "authoritative-read",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "projectId": {
+              "type": "string",
+              "pattern": "^prj-[a-z0-9]{1,40}$"
+            }
+          },
+          "required": [
+            "projectId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^prj-[a-z0-9]{1,40}$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "preconditionsSchema": {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "revision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "fingerprint": "0c5d88b3adca355c18ad35d6912fc9c4cbdc4d05f5b9df30cf0d070c8277258f"
+    },
+    {
+      "definition": {
+        "id": "projects.rename",
+        "version": "1",
+        "description": "Rename a project after the user approves the exact change.",
+        "effect": "reversible_mutation",
+        "approval": "required",
+        "executionTimeoutMs": 2000,
+        "retryPolicy": "reconcile-only",
+        "idempotency": "operation-id",
+        "verification": "receipt-and-readback",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "projectId": {
+              "type": "string",
+              "pattern": "^prj-[a-z0-9]{1,40}$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "required": [
+            "projectId",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^prj-[a-z0-9]{1,40}$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "preconditionsSchema": {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "revision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a"
+    },
+    {
+      "definition": {
+        "id": "projects.rename",
+        "version": "2",
+        "description": "Rename a project after the user approves the exact change.",
+        "effect": "reversible_mutation",
+        "approval": "required",
+        "executionTimeoutMs": 2000,
+        "retryPolicy": "reconcile-only",
+        "idempotency": "operation-id",
+        "verification": "receipt-and-readback",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "projectId": {
+              "type": "string",
+              "pattern": "^prj-[a-z0-9]{1,40}$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "required": [
+            "projectId",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^prj-[a-z0-9]{1,40}$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "preconditionsSchema": {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "label": "Rename a project"
+      },
+      "fingerprint": "25f2a4f4c5db07515de049e11757b2f254b1927b8184834d0ebb0e07e90d024f"
+    },
+    {
+      "definition": {
+        "id": "projects.read",
+        "version": "2",
+        "description": "Read one project the signed-in user can see.",
+        "effect": "read",
+        "approval": "none",
+        "executionTimeoutMs": 2000,
+        "retryPolicy": "reconcile-only",
+        "idempotency": "operation-id",
+        "verification": "authoritative-read",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "projectId": {
+              "type": "string",
+              "pattern": "^prj-[a-z0-9]{1,40}$"
+            }
+          },
+          "required": [
+            "projectId"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^prj-[a-z0-9]{1,40}$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "preconditionsSchema": {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        "resolution": {
+          "fields": [
+            {
+              "path": "projectId",
+              "label": "Project",
+              "question": "Which project?",
+              "requires": [],
+              "lookupOnly": false,
+              "from": [
+                {
+                  "kind": "user"
+                },
+                {
+                  "kind": "default",
+                  "value": "prj-apollo"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "fingerprint": "036afe9bd8b15275b8bb501e4601a40b423e6d4fbf7d6584a3447dd4b17d0341"
+    }
+  ],
+  "schemas": [
+    {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "pattern": "^prj-[a-z0-9]{1,40}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "projectId",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "values": [
+        {
+          "value": {
+            "projectId": "prj-apollo",
+            "name": "😀"
+          },
+          "accepted": true
+        },
+        {
+          "value": [],
+          "accepted": false
+        },
+        {
+          "value": {},
+          "accepted": false
+        },
+        {
+          "value": {
+            "projectId": 1,
+            "name": "x"
+          },
+          "accepted": false
+        },
+        {
+          "value": {
+            "projectId": "prj-apollo",
+            "name": ""
+          },
+          "accepted": false
+        },
+        {
+          "value": {
+            "projectId": "prj-apollo",
+            "name": "x",
+            "extra": true
+          },
+          "accepted": false
+        },
+        {
+          "value": {
+            "projectId": "prj-x\n",
+            "name": "x"
+          },
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "schema": {
+        "oneOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "number",
+            "exclusiveMaximum": 5
+          }
+        ]
+      },
+      "values": [
+        {
+          "value": 0,
+          "accepted": false
+        },
+        {
+          "value": 4.5,
+          "accepted": true
+        },
+        {
+          "value": 5,
+          "accepted": true
+        },
+        {
+          "value": "5",
+          "accepted": false
+        },
+        {
+          "value": null,
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "ok",
+                "yes"
+              ],
+              "const": "ok"
+            }
+          ]
+        },
+        "minItems": 1,
+        "maxItems": 2
+      },
+      "values": [
+        {
+          "value": [
+            "ok",
+            false
+          ],
+          "accepted": true
+        },
+        {
+          "value": [
+            "ok",
+            "yes"
+          ],
+          "accepted": false
+        },
+        {
+          "value": [],
+          "accepted": false
+        },
+        {
+          "value": [
+            1
+          ],
+          "accepted": false
+        },
+        {
+          "value": [
+            true,
+            false,
+            true
+          ],
+          "accepted": false
+        },
+        {
+          "value": {
+            "0": true
+          },
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "values": [
+        {
+          "value": "00000000-0000-0000-0000-000000000000",
+          "accepted": true
+        },
+        {
+          "value": "123",
+          "accepted": false
+        },
+        {
+          "value": "A23E4567-E89B-12D3-A456-426614174000",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "string",
+        "format": "date"
+      },
+      "values": [
+        {
+          "value": "0000-02-29",
+          "accepted": true
+        },
+        {
+          "value": "2024-02-29",
+          "accepted": true
+        },
+        {
+          "value": "2025-02-29",
+          "accepted": false
+        },
+        {
+          "value": "2025-02-1",
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "values": [
+        {
+          "value": "2026-02-28T00:00:00Z",
+          "accepted": true
+        },
+        {
+          "value": "2026-02-28T00:00:00+23:45",
+          "accepted": true
+        },
+        {
+          "value": "2026-02-28T13:00Z",
+          "accepted": false
+        },
+        {
+          "value": "2026-02-28T00:00:00+24:00",
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "string",
+        "format": "email"
+      },
+      "values": [
+        {
+          "value": "a.b+c@example.com",
+          "accepted": true
+        },
+        {
+          "value": "a..b@example.com",
+          "accepted": false
+        },
+        {
+          "value": "a@localhost",
+          "accepted": false
+        },
+        {
+          "value": "é@example.com",
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "string",
+        "format": "uri"
+      },
+      "values": [
+        {
+          "value": "http:example.com",
+          "accepted": true
+        },
+        {
+          "value": "https://mañana.example",
+          "accepted": true
+        },
+        {
+          "value": "file:///tmp/local",
+          "accepted": true
+        },
+        {
+          "value": "urn:example:test",
+          "accepted": true
+        },
+        {
+          "value": "//example.com",
+          "accepted": false
+        },
+        {
+          "value": "http://x:70000",
+          "accepted": false
+        },
+        {
+          "value": "http://x/a b",
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "integer",
+        "format": "int32"
+      },
+      "values": [
+        {
+          "value": -2147483648,
+          "accepted": true
+        },
+        {
+          "value": 2147483647,
+          "accepted": true
+        },
+        {
+          "value": 2147483648,
+          "accepted": false
+        },
+        {
+          "value": 1.5,
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "integer",
+        "format": "int64"
+      },
+      "values": [
+        {
+          "value": 0,
+          "accepted": true
+        },
+        {
+          "value": 9007199254740991,
+          "accepted": true
+        },
+        {
+          "value": 9007199254740992,
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "number",
+        "format": "double"
+      },
+      "values": [
+        {
+          "value": 0.1,
+          "accepted": true
+        },
+        {
+          "value": 1e+99,
+          "accepted": true
+        },
+        {
+          "value": "1",
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "minutes": {
+            "type": "integer",
+            "minimum": 5,
+            "default": 30
+          }
+        },
+        "required": [
+          "minutes"
+        ],
+        "additionalProperties": false
+      },
+      "values": [
+        {
+          "value": {
+            "minutes": 45
+          },
+          "accepted": true
+        },
+        {
+          "value": {},
+          "accepted": false
+        },
+        {
+          "value": {
+            "minutes": 1
+          },
+          "accepted": false
+        }
+      ]
+    }
+  ],
+  "invalidSchemas": [
+    {
+      "$ref": "https://example.com/schema.json"
+    },
+    {
+      "$schema": "https://example.com/schema.json",
+      "type": "number"
+    },
+    {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": true
+    },
+    {
+      "type": "object",
+      "properties": {
+        "constructor": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "string",
+      "pattern": "^(a+)+$"
+    },
+    {
+      "type": "string",
+      "maxLength": 2,
+      "default": "long"
+    },
+    {
+      "type": "string",
+      "default": null
+    },
+    {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    {
+      "type": "string",
+      "examples": [
+        "x"
+      ]
+    },
+    {
+      "type": "string",
+      "format": "hostname"
+    },
+    {
+      "type": "number",
+      "minLength": 0
+    },
+    {
+      "type": "number",
+      "minimum": "0"
+    },
+    {
+      "type": "string",
+      "enum": []
+    },
+    {
+      "type": "string",
+      "maxLength": 65537
+    },
+    {
+      "type": "string",
+      "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "type": "string",
+      "description": "a\u0000b"
+    },
+    {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "requests": [
+    {
+      "title": "manifest",
+      "route": "manifest",
+      "credential": "missing",
+      "status": 200,
+      "reply": {
+        "contractVersion": "1",
+        "appId": "northwind",
+        "environment": "production",
+        "actions": [
+          {
+            "id": "projects.read",
+            "version": "1",
+            "fingerprint": "0c5d88b3adca355c18ad35d6912fc9c4cbdc4d05f5b9df30cf0d070c8277258f",
+            "definition": {
+              "id": "projects.read",
+              "version": "1",
+              "description": "Read one project the signed-in user can see.",
+              "effect": "read",
+              "approval": "none",
+              "executionTimeoutMs": 2000,
+              "retryPolicy": "reconcile-only",
+              "idempotency": "operation-id",
+              "verification": "authoritative-read",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "projectId": {
+                    "type": "string",
+                    "pattern": "^prj-[a-z0-9]{1,40}$"
+                  }
+                },
+                "required": [
+                  "projectId"
+                ],
+                "additionalProperties": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^prj-[a-z0-9]{1,40}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "revision"
+                ],
+                "additionalProperties": false
+              },
+              "preconditionsSchema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "id": "projects.rename",
+            "version": "1",
+            "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+            "definition": {
+              "id": "projects.rename",
+              "version": "1",
+              "description": "Rename a project after the user approves the exact change.",
+              "effect": "reversible_mutation",
+              "approval": "required",
+              "executionTimeoutMs": 2000,
+              "retryPolicy": "reconcile-only",
+              "idempotency": "operation-id",
+              "verification": "receipt-and-readback",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "projectId": {
+                    "type": "string",
+                    "pattern": "^prj-[a-z0-9]{1,40}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^prj-[a-z0-9]{1,40}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "revision"
+                ],
+                "additionalProperties": false
+              },
+              "preconditionsSchema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "editor session",
+      "route": "session",
+      "credential": "editor",
+      "status": 200,
+      "reply": {
+        "appId": "northwind",
+        "tenantId": "acme",
+        "userId": "editor"
+      }
+    },
+    {
+      "title": "viewer session",
+      "route": "session",
+      "credential": "viewer",
+      "status": 200,
+      "reply": {
+        "appId": "northwind",
+        "tenantId": "acme",
+        "userId": "viewer"
+      }
+    },
+    {
+      "title": "outsider session",
+      "route": "session",
+      "credential": "outsider",
+      "status": 200,
+      "reply": {
+        "appId": "northwind",
+        "tenantId": "globex",
+        "userId": "outsider"
+      }
+    },
+    {
+      "title": "disabled session",
+      "route": "session",
+      "credential": "disabled",
+      "status": 401
+    },
+    {
+      "title": "expired session",
+      "route": "session",
+      "credential": "expired",
+      "status": 401
+    },
+    {
+      "title": "missing session",
+      "route": "session",
+      "credential": "missing",
+      "status": 401
+    },
+    {
+      "title": "malformed session",
+      "route": "session",
+      "credential": "malformed",
+      "status": 401
+    },
+    {
+      "title": "unknown session",
+      "route": "session",
+      "credential": "unknown",
+      "status": 401
+    },
+    {
+      "title": "editor capabilities",
+      "route": "capabilities",
+      "credential": "editor",
+      "status": 200,
+      "reply": [
+        {
+          "id": "projects.read",
+          "version": "1"
+        },
+        {
+          "id": "projects.rename",
+          "version": "1"
+        }
+      ]
+    },
+    {
+      "title": "viewer capabilities",
+      "route": "capabilities",
+      "credential": "viewer",
+      "status": 200,
+      "reply": [
+        {
+          "id": "projects.read",
+          "version": "1"
+        }
+      ]
+    },
+    {
+      "title": "disabled capabilities",
+      "route": "capabilities",
+      "credential": "disabled",
+      "status": 401
+    },
+    {
+      "title": "expired capabilities",
+      "route": "capabilities",
+      "credential": "expired",
+      "status": 401
+    },
+    {
+      "title": "missing capabilities",
+      "route": "capabilities",
+      "credential": "missing",
+      "status": 401
+    },
+    {
+      "title": "malformed capabilities",
+      "route": "capabilities",
+      "credential": "malformed",
+      "status": 401
+    },
+    {
+      "title": "unknown capabilities",
+      "route": "capabilities",
+      "credential": "unknown",
+      "status": 401
+    },
+    {
+      "title": "valid preview",
+      "route": "preflight",
+      "body": {
+        "actionId": "projects.rename",
+        "actionVersion": "1",
+        "input": {
+          "projectId": "prj-apollo",
+          "name": "Apollo 2"
+        }
+      },
+      "credential": "editor",
+      "status": 200,
+      "reply": {
+        "summary": "Rename project “Apollo” to “Apollo 2”.",
+        "before": {
+          "id": "prj-apollo",
+          "name": "Apollo",
+          "revision": 3
+        },
+        "after": {
+          "id": "prj-apollo",
+          "name": "Apollo 2",
+          "revision": 4
+        },
+        "preconditions": {
+          "revision": 3
+        }
+      }
+    },
+    {
+      "title": "extra proposal key",
+      "route": "preflight",
+      "body": {
+        "actionId": "projects.rename",
+        "actionVersion": "1",
+        "input": {
+          "projectId": "prj-apollo",
+          "name": "Apollo 2"
+        },
+        "extra": true
+      },
+      "credential": "editor",
+      "status": 400
+    },
+    {
+      "title": "invalid input",
+      "route": "preflight",
+      "body": {
+        "actionId": "projects.rename",
+        "actionVersion": "1",
+        "input": {
+          "projectId": "prj-apollo",
+          "name": ""
+        }
+      },
+      "credential": "editor",
+      "status": 400
+    },
+    {
+      "title": "unknown action version",
+      "route": "preflight",
+      "body": {
+        "actionId": "projects.rename",
+        "actionVersion": "2",
+        "input": {
+          "projectId": "prj-apollo",
+          "name": "Apollo 2"
+        }
+      },
+      "credential": "editor",
+      "status": 403
+    },
+    {
+      "title": "viewer write denied",
+      "route": "preflight",
+      "body": {
+        "actionId": "projects.rename",
+        "actionVersion": "1",
+        "input": {
+          "projectId": "prj-apollo",
+          "name": "Apollo 2"
+        }
+      },
+      "credential": "viewer",
+      "status": 403
+    },
+    {
+      "title": "other tenant record unavailable",
+      "route": "preflight",
+      "body": {
+        "actionId": "projects.rename",
+        "actionVersion": "1",
+        "input": {
+          "projectId": "prj-apollo",
+          "name": "Apollo 2"
+        }
+      },
+      "credential": "outsider",
+      "status": 404
+    },
+    {
+      "title": "unknown before execute",
+      "route": "verify",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 200,
+      "binding": "0a05cd2f3efc091e0dbcb1a82c2e5a100aecd739531d419d1bffb201960bf429",
+      "reply": {
+        "outcome": "unknown",
+        "reason": "No receipt confirms this change."
+      }
+    },
+    {
+      "title": "another appId",
+      "route": "execute",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "other",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 403,
+      "binding": "276bcb55a2458d5d7f4c718e57d5b2ee96246fe8db1fca0859701e2a41a47c3e"
+    },
+    {
+      "title": "another tenantId",
+      "route": "execute",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "globex",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 403,
+      "binding": "2b25754189f8c78c23e131455a4a5d4cf656ccebe7e94fc9e4cf1b4b0d67e2b2"
+    },
+    {
+      "title": "another userId",
+      "route": "execute",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "viewer"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 403,
+      "binding": "75657e3592ea76d7713a89fb5b55cbeba578aaee42b3f5a7f4a8c44a692be741"
+    },
+    {
+      "title": "changed effect",
+      "route": "execute",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "read",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 403,
+      "binding": "be08b64711226cb2c8a9320cab8997e6ac7b9ae0e582a0909fe2cdbb0c8b7843"
+    },
+    {
+      "title": "changed approvalRequired",
+      "route": "execute",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": false,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 403,
+      "binding": "5e273a45d48cfb7e2dd38f9284f80cafabbb7cea62a41950b5281963cb64c111"
+    },
+    {
+      "title": "changed fingerprint",
+      "route": "execute",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 403,
+      "binding": "32e1f2214257fdd57e345eac805550803a1938c70381eabf1d00da6bc566b4b8"
+    },
+    {
+      "title": "extra envelope field",
+      "route": "execute",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        },
+        "approved": true
+      },
+      "credential": "editor",
+      "status": 400,
+      "binding": "f3ab4ee7831b8f28633803177d4ef9ee5e32480bc682e10f851c000563eefd7c"
+    },
+    {
+      "title": "wrong version",
+      "route": "execute",
+      "body": {
+        "contractVersion": "2",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 400,
+      "binding": "ac44d0a0c6bfbe5b363475d46c3af68231e6a4d0ef9ecba7418e782e891780a3"
+    },
+    {
+      "title": "invalid operation ID",
+      "route": "execute",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "invalid",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 400,
+      "binding": "897fe1a24d0deace172c032416f68cbb7e365e8b42e56ca73824061e62e8fc2e"
+    },
+    {
+      "title": "invalid approval digest",
+      "route": "verify",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "x",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 400,
+      "binding": "78677eccaf665b8dae29e278f79563ae07a55c6afa6cc5653fe30e313ed38a9b"
+    },
+    {
+      "title": "first delivery",
+      "route": "execute",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 200,
+      "binding": "0a05cd2f3efc091e0dbcb1a82c2e5a100aecd739531d419d1bffb201960bf429",
+      "reply": {
+        "accepted": true
+      }
+    },
+    {
+      "title": "duplicate delivery",
+      "route": "execute",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 200,
+      "binding": "0a05cd2f3efc091e0dbcb1a82c2e5a100aecd739531d419d1bffb201960bf429",
+      "reply": {
+        "accepted": true
+      }
+    },
+    {
+      "title": "verified read-back",
+      "route": "verify",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 200,
+      "binding": "0a05cd2f3efc091e0dbcb1a82c2e5a100aecd739531d419d1bffb201960bf429",
+      "reply": {
+        "outcome": "succeeded",
+        "output": {
+          "id": "prj-apollo",
+          "name": "Apollo 2",
+          "revision": 4
+        }
+      }
+    },
+    {
+      "title": "receipt cannot be borrowed by another signed-in user",
+      "route": "verify",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "viewer",
+      "status": 403,
+      "binding": "0a05cd2f3efc091e0dbcb1a82c2e5a100aecd739531d419d1bffb201960bf429"
+    },
+    {
+      "title": "same ID different arguments",
+      "route": "execute",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Different"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 409,
+      "binding": "946ffdb9a2c7328de176cb1105f8c9ea2c388a9bdc8c0aeea09f429d59a2861f"
+    },
+    {
+      "title": "same ID different arguments does not verify",
+      "route": "verify",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Different"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 200,
+      "binding": "946ffdb9a2c7328de176cb1105f8c9ea2c388a9bdc8c0aeea09f429d59a2861f",
+      "reply": {
+        "outcome": "unknown",
+        "reason": "No receipt confirms this change."
+      }
+    },
+    {
+      "title": "stale preview execute",
+      "route": "execute",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000002",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 200,
+      "binding": "cdd809f626b0dbcb5c383fefd77360d38436d95c3abc1430ef62a5c3db3aa3c6",
+      "reply": {
+        "accepted": true
+      }
+    },
+    {
+      "title": "stale receipt verifies failure",
+      "route": "verify",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000002",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 200,
+      "binding": "cdd809f626b0dbcb5c383fefd77360d38436d95c3abc1430ef62a5c3db3aa3c6",
+      "reply": {
+        "outcome": "failed",
+        "reason": "The project changed after the preview."
+      }
+    },
+    {
+      "title": "new ID same input",
+      "route": "execute",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000003",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 4
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 200,
+      "binding": "42dbec7338f15f08bf9d9adcccf60a9e0f31ff0b6032b096f1b36025a484595e",
+      "reply": {
+        "accepted": true
+      }
+    },
+    {
+      "title": "new ID verifies success",
+      "route": "verify",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000003",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 4
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 200,
+      "binding": "42dbec7338f15f08bf9d9adcccf60a9e0f31ff0b6032b096f1b36025a484595e",
+      "reply": {
+        "outcome": "succeeded",
+        "output": {
+          "id": "prj-apollo",
+          "name": "Apollo 2",
+          "revision": 5
+        }
+      }
+    },
+    {
+      "title": "changed authoritative record",
+      "route": "verify",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000001",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.rename",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo",
+            "name": "Apollo 2"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "reversible_mutation",
+          "approvalRequired": true,
+          "fingerprint": "27bd35c3745df9b8b92b1c2d9c9041b9fbd28ebd5080ea6c19bf875a87dff46a",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 200,
+      "binding": "0a05cd2f3efc091e0dbcb1a82c2e5a100aecd739531d419d1bffb201960bf429",
+      "reply": {
+        "outcome": "unknown",
+        "reason": "The record no longer matches the recorded change."
+      }
+    },
+    {
+      "title": "read execute",
+      "route": "execute",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000004",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.read",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "read",
+          "approvalRequired": false,
+          "fingerprint": "0c5d88b3adca355c18ad35d6912fc9c4cbdc4d05f5b9df30cf0d070c8277258f",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 200,
+      "binding": "c0750907f174360606484b08e75d9ffac195789524ccfd3b811a369469a4e37f",
+      "reply": {
+        "accepted": true
+      }
+    },
+    {
+      "title": "read verifies current data",
+      "route": "verify",
+      "body": {
+        "contractVersion": "1",
+        "operationId": "123e4567-e89b-42d3-a456-000000000004",
+        "principal": {
+          "appId": "northwind",
+          "tenantId": "acme",
+          "userId": "editor"
+        },
+        "proposal": {
+          "actionId": "projects.read",
+          "actionVersion": "1",
+          "input": {
+            "projectId": "prj-apollo"
+          }
+        },
+        "preconditions": {
+          "revision": 3
+        },
+        "approvalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "authorization": {
+          "effect": "read",
+          "approvalRequired": false,
+          "fingerprint": "0c5d88b3adca355c18ad35d6912fc9c4cbdc4d05f5b9df30cf0d070c8277258f",
+          "policyRevision": 1
+        }
+      },
+      "credential": "editor",
+      "status": 200,
+      "binding": "c0750907f174360606484b08e75d9ffac195789524ccfd3b811a369469a4e37f",
+      "reply": {
+        "outcome": "succeeded",
+        "output": {
+          "id": "prj-apollo",
+          "name": "Apollo 2",
+          "revision": 5
+        }
+      }
+    }
+  ]
+}
