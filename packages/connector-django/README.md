@@ -16,7 +16,7 @@ This is a beta. A version below `1.0` can need a change in your code, so pin the
 It also installs `tavrego-connector`:
 
 ```sh
-python -m pip install tavrego-django==0.1.0b1
+python -m pip install tavrego-django==0.1.0b2
 ```
 
 Add `tavrego_django` to `INSTALLED_APPS`, run `python manage.py migrate`, include
@@ -62,3 +62,12 @@ See the [page observation contract](https://docs.tavrego.com/reference/connector
 ## Licence
 
 MIT. Tavrego itself is a hosted service with its own terms.
+
+## Earlier answers
+
+Earlier answers stay as conversation history and are hidden only when access is
+lost. Return current permitted data when verifying reads, omit forbidden fields,
+and add one application-wide
+[record access check](https://docs.tavrego.com/connect/receipts/#earlier-answers)
+so Tavrego checks history access in one grouped call per request.
+Test an update, then revoke access and check the earlier answer again.

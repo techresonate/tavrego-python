@@ -852,6 +852,7 @@
       "credential": "missing",
       "status": 200,
       "reply": {
+        "recordAccess": true,
         "contractVersion": "1",
         "appId": "northwind",
         "environment": "production",
@@ -2088,6 +2089,130 @@
           "revision": 5
         }
       }
+    },
+    {
+      "title": "current project fields",
+      "route": "record-access",
+      "body": {
+        "records": [
+          {
+            "type": "projects.read@1",
+            "id": "prj-apollo",
+            "fields": [
+              "id",
+              "name",
+              "revision"
+            ]
+          }
+        ]
+      },
+      "credential": "editor",
+      "status": 200,
+      "reply": {
+        "previousValues": [
+          true
+        ]
+      }
+    },
+    {
+      "title": "foreign project",
+      "route": "record-access",
+      "body": {
+        "records": [
+          {
+            "type": "projects.read@1",
+            "id": "prj-apollo",
+            "fields": [
+              "id",
+              "name",
+              "revision"
+            ]
+          }
+        ]
+      },
+      "credential": "outsider",
+      "status": 200,
+      "reply": {
+        "previousValues": [
+          false
+        ]
+      }
+    },
+    {
+      "title": "undeclared and removed",
+      "route": "record-access",
+      "body": {
+        "records": [
+          {
+            "type": "projects.read@1",
+            "id": "prj-apollo",
+            "fields": [
+              "private"
+            ]
+          },
+          {
+            "type": "projects.read@1",
+            "id": "prj-missing",
+            "fields": [
+              "id",
+              "name",
+              "revision"
+            ]
+          }
+        ]
+      },
+      "credential": "editor",
+      "status": 200,
+      "reply": {
+        "previousValues": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "title": "integer and text identities are distinct",
+      "route": "record-access",
+      "body": {
+        "records": [
+          {
+            "type": "projects.read@1",
+            "id": 83,
+            "fields": [
+              "id",
+              "name",
+              "revision"
+            ]
+          }
+        ]
+      },
+      "credential": "editor",
+      "status": 200,
+      "reply": {
+        "previousValues": [
+          false
+        ]
+      }
+    },
+    {
+      "title": "values refused",
+      "route": "record-access",
+      "body": {
+        "records": [
+          {
+            "type": "projects.read@1",
+            "id": "prj-apollo",
+            "fields": [
+              "id",
+              "name",
+              "revision"
+            ],
+            "name": "value"
+          }
+        ]
+      },
+      "credential": "editor",
+      "status": 400
     }
   ]
 }

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tavrego-connector"
-version = "0.1.0b1"
+version = "0.1.0b2"
 description = "Shared Tavrego version 1 Python connector protocol"
 requires-python = ">=3.10"
 readme = "README.md"

@@ -82,6 +82,7 @@ class ContractTests(TestCase):
         tavrego.knowledge_resolver = None
         tavrego.assistance = None
         tavrego.resolve_session(self.resolve)
+        tavrego.record_access = lambda user, ref: ref["type"] == "projects.read@1" and bool(self.project(user, ref["id"]))
         for entry in FIXTURES["definitions"][:2]:
             self.declare(entry["definition"])
 

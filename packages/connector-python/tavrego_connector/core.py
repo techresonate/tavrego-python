@@ -80,6 +80,7 @@ class Tavrego:
     """Declare actions and resolve sessions, usually from an app's tavrego.py module."""
 
     def __init__(self):
+        self.record_access = None
         self.registry = Registry()
         self.session_resolver: Optional[Callable[[str], Optional[Session]]] = None
         self.page_observation_resolver: Optional[Callable[[Session, dict], Optional[dict]]] = None

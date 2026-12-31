@@ -1,5 +1,6 @@
 """Dispatch version 1 connector requests."""
 
+import json
 import hashlib
 import hmac
 import logging
@@ -13,7 +14,7 @@ from .schema import accepts, problem
 log = logging.getLogger("tavrego_connector")
 
 METHODS = {"manifest": "GET", "session": "GET", "capabilities": "GET", "preflight": "POST", "execute": "POST",
-           "verify": "POST", "change-check": "POST", "knowledge-access": "POST", "page-observation": "POST"}
+           "verify": "POST", "record-access": "POST", "change-check": "POST", "knowledge-access": "POST", "page-observation": "POST"}
 OPTIONAL_RESOLVERS = {"knowledge-access": "knowledge_resolver", "page-observation": "page_observation_resolver"}
 
 
@@ -181,6 +182,8 @@ class Protocol:
                 {**action.reference(), "fingerprint": action.fingerprint, "definition": action.definition} for action in actions.values()]}
             if getattr(self.app, "assistance", None) and getattr(self.app, "knowledge_resolver", None) is not None:
                 manifest["assistance"] = {"knowledge": True}
+            if self.app.record_access:
+                manifest["recordAccess"] = True
             return encode(manifest)
         body = _body(read_body()) if METHODS[endpoint] == "POST" else None
         if endpoint == "change-check":
@@ -201,6 +204,42 @@ class Protocol:
             return encode(page_observation_facts(self.app.page_observation_resolver(session, page), reported))
         if endpoint == "preflight":
             return encode(self._preview(session, body))
+        if endpoint == "record-access":
+            if not self.app.record_access:
+                raise ConnectorError(404)
+            if not jsondata.keys(body, ("records",)) or not isinstance(body["records"], list) or not 1 <= len(body["records"]) <= 64:
+                raise ConnectorError(400)
+            available = []
+            for ref in body["records"]:
+                if (not jsondata.keys(ref, ("type", "id", "fields")) or not jsondata.text(ref["type"], 200)
+                        or not (jsondata.text(ref["id"], 200) or jsondata.is_integer(ref["id"]) and abs(ref["id"]) <= jsondata.SAFE_INTEGER)
+                        or not isinstance(ref["fields"], list)
+                        or not 1 <= len(ref["fields"]) <= 32 or not all(jsondata.text(k, 200) for k in ref["fields"])):
+                    raise ConnectorError(400)
+                action = actions.get(ref["type"])
+                try:
+                    schema = action.definition["outputSchema"] if action else {}
+                    root = schema.get("properties", {})
+                    records = root.get("kind", {}).get("const") == "records"
+                    row = root["records"]["items"] if records else schema.get("items", schema)
+                    props = row.get("properties", {})
+
+                    def declared(key):
+                        if not records or key == "title":
+                            return key in props
+                        label, fmt, unit = json.loads(key)
+                        return (isinstance(json.loads(key), list) and jsondata.text(label, 200)
+                                and accepts(props["fields"]["items"]["properties"]["label"], label)
+                                and fmt in ("text", "date", "date-time", "number")
+                                and (unit is None or jsondata.text(unit, 200)))
+                    available.append(bool(action and action.is_read and action.allowed(session.user) is True
+                                          and accepts(props["id"], ref["id"]) and all(declared(key) for key in ref["fields"])
+                                          and self.app.record_access(session.user, ref) is True))
+                except Exception:
+                    available.append(False)
+            if not session.valid():
+                raise ConnectorError(401)
+            return encode({"previousValues": available})
         return encode(self._operation(credential, session, app_id, body, endpoint))
 
     def _session(self, credential) -> Session:

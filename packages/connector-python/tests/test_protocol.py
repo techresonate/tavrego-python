@@ -126,3 +126,58 @@ class ProtocolTests(unittest.TestCase):
                 return result
             app.resolve_page_observation(resolve_malformed)
             assert request() == (503, None)
+
+
+class HistoryTests(unittest.TestCase):
+    def test_shared_access_vectors_and_role_change(self):
+        import json
+        from datetime import datetime, timedelta, timezone
+        from pathlib import Path
+        from tavrego_connector.core import ConnectorError, Session, Tavrego
+        from tavrego_connector.protocol import Protocol
+
+        packages = Path(__file__).resolve().parents[2]
+        path = packages.parent / "contract-fixtures/contract.json"
+        if not path.exists():
+            path = packages / "connector/contract-fixtures/contract.json"
+        fixture = json.loads(path.read_text(encoding="utf-8"))
+        definition = next(item["definition"] for item in fixture["definitions"] if item["definition"]["id"] == "projects.read")
+        owner = {"tenant": "acme", "role": "manager"}
+        other = {"tenant": "globex", "role": "manager"}
+        project = {"id": "prj-apollo", "name": "Apollo 2", "revision": 5}
+        app = Tavrego()
+
+        def resolve(token):
+            user, identity = (owner, "editor") if token == "e" * 43 else (other, "outsider")
+            return Session(user, user["tenant"], identity, datetime.now(timezone.utc) + timedelta(minutes=1))
+
+        app.resolve_session(resolve)
+        (app.action(definition["id"]).version(definition["version"]).description(definition["description"])
+            .effect("read").input(definition["inputSchema"]).output(definition["outputSchema"])
+            .preconditions(definition["preconditionsSchema"])
+            .authorize(lambda user, data: user["tenant"] == "acme" and data["projectId"] == project["id"])
+            .preview(lambda user, data: {})
+            .verify(lambda user, data, receipt: dict(project)))
+        app.record_access = lambda user, ref: (user["role"] == "manager" and user["tenant"] == "acme"
+                                               and ref["type"] == "projects.read@1" and ref["id"] == project["id"])
+        protocol = Protocol(app, "northwind", "production", None, None)
+
+        def send(case):
+            token = "o" if case["credential"] == "outsider" else "e"
+            return json.loads(protocol.dispatch(case["route"], "POST", "Bearer " + token * 43,
+                                                lambda: json.dumps(case["body"]).encode()))
+
+        cases = [case for case in fixture["requests"] if case["title"] in ("read execute", "read verifies current data")
+                 or case["route"] == "record-access"]
+        for case in cases:
+            if case["status"] == 200:
+                self.assertEqual(send(case), case["reply"], case["title"])
+            else:
+                with self.assertRaises(ConnectorError) as denied:
+                    send(case)
+                self.assertEqual(denied.exception.status, case["status"])
+        proof = next(case for case in cases if case["route"] == "record-access")
+        project.update(name="Updated", revision=6)
+        self.assertEqual(send(proof), {"previousValues": [True]})
+        owner["role"] = "member"
+        self.assertEqual(send(proof), {"previousValues": [False]})

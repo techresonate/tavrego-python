@@ -10,8 +10,8 @@ is outside its scope. See the [Tavrego documentation](https://docs.tavrego.com).
 ## Install
 
 ```sh
-python -m pip install 'tavrego-connector==0.1.0b1'
-python -m pip install 'tavrego-django==0.1.0b1'
+python -m pip install 'tavrego-connector==0.1.0b2'
+python -m pip install 'tavrego-django==0.1.0b2'
 ```
 
 For FastAPI or Flask, install the `fastapi` or `flask` extra on

@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tavrego-django"
-version = "0.1.0b1"
+version = "0.1.0b2"
 description = "Version 1 Tavrego connector kit for Django: connector routes, envelope and schema checks, receipts, cookie delegation and signed change notifications."
 requires-python = ">=3.10"
 readme = "README.md"
 license = { text = "MIT" }
 classifiers = ["Development Status :: 4 - Beta"]
-dependencies = ["tavrego-connector==0.1.0b1", "Django>=4.2", "cryptography>=41"]
+dependencies = ["tavrego-connector==0.1.0b2", "Django>=4.2", "cryptography>=41"]
 
 [project.urls]
 Source = "https://github.com/techresonate/tavrego-python"

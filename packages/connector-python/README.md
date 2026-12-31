@@ -30,8 +30,8 @@ Install the extra for your framework. This is a beta. A version below `1.0` can 
 your code, so pin the exact version.
 
 ```sh
-python -m pip install 'tavrego-connector[fastapi]==0.1.0b1'
-python -m pip install 'tavrego-connector[flask]==0.1.0b1'
+python -m pip install 'tavrego-connector[fastapi]==0.1.0b2'
+python -m pip install 'tavrego-connector[flask]==0.1.0b2'
 ```
 
 See the [integration guide](https://docs.tavrego.com/connect/python-connector/) for mounting.
@@ -53,3 +53,12 @@ See the [page observation contract](https://docs.tavrego.com/reference/connector
 ## Licence
 
 MIT. Tavrego itself is a hosted service with its own terms.
+
+## Earlier answers
+
+Earlier answers stay as conversation history and are hidden only when access is
+lost. Return current permitted data when verifying reads, omit forbidden fields,
+and add one application-wide
+[record access check](https://docs.tavrego.com/connect/receipts/#earlier-answers)
+so Tavrego checks history access in one grouped call per request.
+Test an update, then revoke access and check the earlier answer again.
